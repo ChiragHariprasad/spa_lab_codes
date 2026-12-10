@@ -57,13 +57,16 @@ bin/kafka-server-start.sh config/server.properties
 
 ### Windows (Command Prompt, inside `C:\kafka`)
 ```bat
-:: only the FIRST time
-bin\windows\kafka-storage.bat random-uuid
-:: copy the printed id and use it below
-bin\windows\kafka-storage.bat format --standalone -t <PASTE_ID_HERE> -c config\server.properties
+# ONLY THE FIRST TIME — initialize KRaft storage
+.\bin\windows\kafka-storage.bat random-uuid
 
-:: every time (keep this window open)
-bin\windows\kafka-server-start.bat config\server.properties
+# Copy the printed ID and replace PASTE_ID_HERE
+.\bin\windows\kafka-storage.bat format --standalone -t PASTE_ID_HERE -c .\config\server.properties
+
+
+# EVERY TIME — start Kafka (keep this window open)
+$env:KAFKA_HEAP_OPTS="-Xms1G -Xmx1G"
+.\bin\windows\kafka-server-start.bat .\config\server.properties
 ```
 
 > In Kafka 3.x the file may be `config/kraft/server.properties`, and `--standalone` may not be needed.
