@@ -21,3 +21,7 @@ while True:
             result = (s[0], s[1], s[3]/s[2])
             p.produce('group-c', key=f"stock-out:{x['ticker']}@{w}", value=str(result))
         p.poll(0)
+
+
+
+# .\bin\windows\kafka-console-consumer.bat --bootstrap-server localhost:9092 --topic group-c --from-beginning --property print.key=true

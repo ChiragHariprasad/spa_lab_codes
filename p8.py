@@ -14,3 +14,5 @@ while True:
             count[word] = count.get(word, 0) + 1
             p.produce('group-c', key='word-out', value=f'{word}: {count[word]}')
         p.flush()
+
+# .\bin\windows\kafka-console-consumer.bat --bootstrap-server localhost:9092 --topic group-c --from-beginning --property print.key=true
